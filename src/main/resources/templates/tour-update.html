@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+        }
+        .box {
+            border: 1px solid #000;
+            width: 650px;
+            margin: 30px auto;
+            background: #fff;
+        }
+        .header {
+            padding: 15px 20px 5px 20px;
+        }
+        .header h2 {
+            margin: 0;
+        }
+        .subheader {
+            padding: 0 20px 15px 20px;
+        }
+        .subheader h3 {
+            margin: 5px 0;
+        }
+        .form-body {
+            padding: 20px;
+        }
+        .row {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .row label {
+            width: 90px;
+            text-align: right;
+            margin-right: 10px;
+        }
+        .row input, .row select {
+            width: 200px;
+            padding: 5px;
+        }
+        .error {
+            color: hotpink;
+            font-size: 12px;
+        }
+        .note {
+            color: #a05000;
+            font-size: 13px;
+            text-align: center;
+            margin: 10px 0 20px 0;
+        }
+        .btns {
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        button {
+            padding: 8px 25px;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <div class="header">
+        <h2>Tour Management</h2>
+    </div>
+    <div class="subheader">
+        <h3>Update Tour</h3>
+    </div>
+
+    <form th:action="@{/tour/update}" th:object="${objXHTMl}" method="post" novalidate>
+        <input type="hidden" th:field="*{id}"/>
+        <div class="form-body">
+
+            <div class="row">
+                <label>TourName:</label>
+                <div>
+                    <input type="text" th:field="*{tourName}" style="width: 420px;"/>
+                    <div class="error" th:if="${#fields.hasErrors('tourName')}" th:errors="*{tourName}"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <label>Destination:</label>
+                <div>
+                    <input type="text" th:field="*{destination}" style="width: 420px;"/>
+                    <div class="error" th:if="${#fields.hasErrors('destination')}" th:errors="*{destination}"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <label>Capacity:</label>
+                <div>
+                    <input type="text" th:field="*{capacity}" style="width: 420px;"/>
+                    <div class="error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <label>Duration ($):</label>
+                <div>
+                    <input type="text" th:field="*{duration}" style="width: 420px;"/>
+                    <div class="error" th:if="${#fields.hasErrors('duration')}" th:errors="*{duration}"></div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <label>StartDate ($):</label>
+                <div>
+                    <input type="text" th:field="*{startDate}" style="width: 420px;"/>
+                    <div class="error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <label>Price ($):</label>
+                <div>
+                    <input type="text" th:field="*{price}" style="width: 420px;"/>
+                    <div class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                </div>
+            </div>
+
+
+            <td class="label">Status:</td>
+            <td colspan="3">
+                <div class="status-cell">
+                    <select th:field="*{status}" style="width:160px;">
+                        <option value="">-- Select status --</option>
+                        <option value="AC">Active</option>
+                        <option value="IN">Inactive</option>
+                        <option value="DR">Draft</option>
+                    </select>
+
+            <div class="note">(AC-Active, IN-Inactive, DR-Draft)</div>
+
+            <div class="btns">
+                <button type="submit">Update</button>
+                <button type="button" onclick="location.href='/tour'">Back</button>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

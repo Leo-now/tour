@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tour Management</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+        }
+        .box {
+            border: 1px solid #000;
+            width: 650px;
+            margin: 30px auto;
+            background: #fff;
+        }
+        .header {
+            padding: 15px 20px 5px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header h2 {
+            margin: 0;
+        }
+        .success-msg {
+            background: #2e9f75;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .subheader {
+            padding: 0 20px 10px 20px;
+            border-bottom: 1px solid #000;
+        }
+        .subheader h3 {
+            margin: 5px 0;
+        }
+        .form-body {
+            padding: 20px;
+        }
+        table.form-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        table.form-table td {
+            padding: 6px 4px;
+            vertical-align: top;
+        }
+        table.form-table td.label {
+            width: 145px;
+            text-align: right;
+            padding-right: 10px;
+            white-space: nowrap;
+        }
+        table.form-table input,
+        table.form-table select {
+            width: 100%;
+            padding: 6px;
+        }
+        .error {
+            color: hotpink;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        .note {
+            color: #a05000;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .status-cell {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .status-cell select {
+            width: 160px;
+        }
+        .btns {
+            text-align: center;
+            padding: 15px 0 5px 0;
+        }
+        button {
+            padding: 8px 25px;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <div class="header">
+        <h2>Tour Management</h2>
+        <span class="success-msg" th:if="${successMessage}" th:text="${successMessage}"></span>
+    </div>
+    <div class="subheader">
+        <h3>Add New Tour</h3>
+    </div>
+
+    <form th:action="@{/tour/tour-add}" th:object="${objXHTMl}" method="post" novalidate>
+        <div class="form-body">
+            <table class="form-table">
+                <tr>
+                    <td class="label">Tour Name:</td>
+                    <td colspan="3">
+                        <input type="text" th:field="*{tourName}"/>
+                        <div class="error" th:if="${#fields.hasErrors('tourName')}" th:errors="*{tourName}"></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Destination:</td>
+                    <td colspan="3">
+                        <input type="text" th:field="*{destination}"/>
+                        <div class="error" th:if="${#fields.hasErrors('destination')}" th:errors="*{destination}"></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Price per person($):</td>
+                    <td>
+                        <input type="text" inputmode="decimal" th:field="*{price}"/>
+                        <div class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                    </td>
+                    <td class="label">Max capacity:</td>
+                    <td>
+                        <input type="text" th:field="*{capacity}"/>
+                        <div class="error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Duration (day):</td>
+                    <td>
+                        <input type="text" th:field="*{duration}"/>
+                        <div class="error" th:if="${#fields.hasErrors('duration')}" th:errors="*{duration}"></div>
+                    </td>
+                    <td class="label">Start date (dd/MM/yyyy):</td>
+                    <td>
+                        <input type="text" th:field="*{startDate}"/>
+                        <div class="error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Status:</td>
+                    <td colspan="3">
+                        <div class="status-cell">
+                            <select th:field="*{status}" style="width:160px;">
+                                <option value="">-- Select status --</option>
+                                <option value="AC">Active</option>
+                                <option value="IN">Inactive</option>
+                                <option value="DR">Draft</option>
+                            </select>
+                            <span class="note">(AC-Active, IN-Inactive, DR-Draft)</span>
+                        </div>
+                        <div class="error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="btns">
+                <button type="submit">Save</button>
+                <button type="button" onclick="location.href='/tour'">Back</button>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

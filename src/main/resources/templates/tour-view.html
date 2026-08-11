@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tour Management</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background:#f4f4f4;
+        }
+
+        .box{
+            width:780px;
+            margin:40px auto;
+            border:1px solid #999;
+            background:#fff;
+        }
+
+        .header{
+            padding:15px 20px;
+            border-bottom:1px solid #999;
+        }
+
+        .header h2{
+            margin:0;
+            font-size:28px;
+        }
+
+        .subheader{
+            padding:12px 20px;
+            font-weight:bold;
+        }
+
+        .form-body{
+            padding:10px 40px 30px;
+        }
+
+        .row{
+            display:flex;
+            align-items:center;
+            margin-bottom:18px;
+        }
+
+        label{
+            width:150px;
+            text-align:right;
+            margin-right:10px;
+            font-weight:bold;
+        }
+
+        input,select{
+            height:28px;
+            border:1px solid #999;
+            padding:3px 6px;
+            background:#f8f8f8;
+        }
+
+        .long{
+            width:300px;
+        }
+
+        .medium{
+            width:170px;
+        }
+
+        .small{
+            width:70px;
+        }
+
+        .right-label{
+            width:140px;
+            margin-left:40px;
+        }
+
+        .note{
+            margin-left:420px;
+            font-weight:bold;
+        }
+
+        .btn{
+            margin-left:160px;
+            margin-top:10px;
+        }
+
+        button{
+            width:90px;
+            height:35px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <div class="header">
+        <h2>Tour Management</h2>
+    </div>
+    <div class="subheader">
+        <h3>View Tour Details</h3>
+    </div>
+
+    <div class="form-body">
+
+        <div class="row">
+            <label>tourName:</label>
+            <div>
+                <input type="text" th:value="${selectedOne.tourName}" style="width: 420px;" readonly/>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>destination:</label>
+            <div>
+                <input type="text" th:value="${selectedOne.destination}" readonly/>
+            </div>
+
+            <label style="margin-left: 40px;">capacity:</label>
+            <div>
+                <input type="text" th:value="${selectedOne.capacity}" readonly/>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>duration ($):</label>
+            <div>
+                <input type="text" th:value="${selectedOne.duration}" readonly/>
+            </div>
+
+            <label>startDate:</label>
+            <div>
+                <input type="text" th:value="${selectedOne.startDate}" readonly/>
+            </div>
+
+            <label>price:</label>
+            <div>
+                <input type="text" th:value="${selectedOne.price}" readonly/>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <label>Status:</label>
+            <div>
+                <input type="text" th:value="${selectedOne.status}" readonly/>
+            </div>
+
+
+        </div>
+
+        <div class="note">(All fields are read-only)</div>
+
+        <div class="btns">
+            <button type="button" onclick="location.href='/tour'">Back</button>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
